@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#08090b"><title>SphereCam</title>
+<style>
+:root{color-scheme:dark;--bg:#08090b;--panel:#17191d;--muted:#9ba0a8;--white:#f5f6f7;--accent:#dce4ef;--line:#30343b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,select{font:inherit;color:inherit}button{border:0;cursor:pointer}.app{max-width:520px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;background:#08090b}.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}.brand{font-weight:650;letter-spacing:.3px}.brand small{color:#9ba0a8;font-weight:400}.iconbtn{background:transparent;padding:10px;border-radius:50%;font-size:19px;min-width:42px}.iconbtn:active,.pill:active{background:#30343b}.preview{position:relative;flex:1;min-height:340px;background:#11151a;overflow:hidden;display:flex;align-items:center;justify-content:center}.preview video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.preview .placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#b9c0ca;padding:30px;background:radial-gradient(ellipse at 50% 45%,#29313a,#11151a 68%)}.placeholder .orb{width:140px;height:140px;border:1px solid #8794a5;border-radius:50%;box-shadow:inset 0 0 35px #69788c55,0 0 45px #69788c22;position:relative;margin:0 auto 18px}.orb:before,.orb:after{content:"";position:absolute;inset:20px -1px;border:1px solid #8794a5;border-radius:50%}.orb:after{inset:-1px 35px}.grid{position:absolute;inset:0;pointer-events:none;display:none;background:linear-gradient(90deg,transparent 33.15%,#ffffff66 33.33%,transparent 33.5%,transparent 66.45%,#ffffff66 66.66%,transparent 66.85%),linear-gradient(0deg,transparent 33.15%,#ffffff66 33.33%,transparent 33.5%,transparent 66.45%,#ffffff66 66.66%,transparent 66.85%)}.grid.on{display:block}.hud{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.tag{background:#08090bcc;padding:7px 11px;border-radius:20px;font-size:12px;letter-spacing:.2px}.level{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#08090bcc;padding:7px 12px;border-radius:20px;font-size:12px;color:#d7e0eb;white-space:nowrap}.controls{padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:#08090b}.quick{display:flex;justify-content:center;gap:10px;margin-bottom:16px}.pill{background:#202329;border:1px solid #30343b;border-radius:22px;padding:8px 13px;font-size:12px}.pill.active{background:#e8edf4;color:#101318}.mode{display:flex;justify-content:center;gap:27px;align-items:center;margin-bottom:17px;color:#9298a2;font-size:13px}.mode .selected{color:#f4f6f9;font-weight:700;position:relative}.mode .selected:after{content:"";position:absolute;bottom:-9px;left:25%;width:50%;height:2px;background:#e8edf4;border-radius:2px}.shutterrow{display:flex;align-items:center;justify-content:space-around}.thumb{width:48px;height:48px;border-radius:10px;background:#202329;border:1px solid #454a52;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.shutter{width:76px;height:76px;border-radius:50%;background:#f3f5f7;border:5px solid #69717d;box-shadow:0 0 0 2px #f3f5f7 inset}.shutter:active{transform:scale(.94)}.flip{font-size:23px}.hint{text-align:center;color:#777e88;font-size:11px;margin-top:12px}.panel{display:none;position:fixed;inset:0;background:#0009;z-index:5;align-items:flex-end}.panel.open{display:flex}.sheet{background:#17191d;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:auto;max-height:85dvh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet h2{font-size:18px;margin:0}.close{background:#30343b;border-radius:50%;width:34px;height:34px}.setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #30343b;color:#e5e8ed}.setting span small{display:block;color:#9299a4;font-size:11px;margin-top:3px}.setting select{background:#292d34;border:1px solid #444b55;border-radius:9px;padding:8px}.action{width:100%;padding:13px;border-radius:13px;background:#e8edf4;color:#101318;font-weight:650;margin-top:12px}.action.secondary{background:#292d34;color:#f5f6f7}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#252a31}.empty{color:#9ba0a8;text-align:center;padding:35px 10px}.viewer{position:fixed;inset:0;background:#050607;z-index:8;display:none;flex-direction:column}.viewer.open{display:flex}.viewerbar{display:flex;justify-content:space-between;padding:16px}.viewarea{flex:1;overflow:hidden;position:relative;display:grid;place-items:center;background:#101318}.viewarea img{height:100%;max-width:none;object-fit:cover;user-select:none;touch-action:pan-y}.viewtip{position:absolute;bottom:18px;background:#08090bcc;padding:8px 13px;border-radius:20px;font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e8edf4;color:#111;padding:10px 15px;border-radius:20px;font-size:13px;z-index:20;display:none;white-space:nowrap}.toast.show{display:block}.counter{font-variant-numeric:tabular-nums}
+</style></head>
+<body><main class="app">
+<header class="top"><button class="iconbtn" id="settingsBtn" aria-label="Ρυθμίσεις">⚙</button><div class="brand">SphereCam <small>• BUILD 01</small></div><button class="iconbtn" id="flashBtn" aria-label="Φλας">ϟ</button></header>
+<section class="preview" id="preview"><video id="video" autoplay playsinline muted></video><div class="placeholder" id="placeholder"><div><div class="orb"></div><b>Sphere 360°</b><p style="font-size:12px;line-height:1.5">Ενεργοποίησε την κάμερα για ζωντανή εικόνα<br>ή φόρτωσε μια φωτογραφία.</p><button class="pill active" id="startCamera">Ενεργοποίηση κάμερας</button><button class="pill" id="uploadBtn">Φόρτωση εικόνας</button><p id="cameraHelp" style="font-size:11px;line-height:1.5;color:#ffcf8a;max-width:290px;margin:12px auto 0;display:none"></p></div></div><div class="grid" id="grid"></div><div class="hud"><span class="tag" id="status">● CAMERA OFF</span><span class="tag">MAX · <span id="zoomLabel">1.0×</span></span></div><div class="level" id="level">◉ Κράτησε το κινητό σταθερό</div></section>
+<section class="controls"><div class="quick"><button class="pill" id="gridBtn">▦ Πλέγμα</button><button class="pill" id="timerBtn">◷ Χρονοδ. OFF</button><button class="pill" id="qualityBtn">MAX ποιότητα</button></div><nav class="mode"><span>ΦΩΤΟ</span><span class="selected">SPHERE 360°</span><span>ΒΙΝΤΕΟ</span></nav><div class="shutterrow"><button class="thumb" id="galleryBtn" aria-label="Συλλογή">▧</button><button class="shutter" id="captureBtn" aria-label="Λήψη"></button><button class="iconbtn flip" id="flipBtn" aria-label="Αλλαγή κάμερας">⟳</button></div><div class="hint" id="hint">0 λήψεις · Περιστρέψου αργά και κάλυψε όλο τον χώρο</div></section>
+</main>
+<input type="file" id="fileInput" accept="image/*" hidden>
+<div class="panel" id="settingsPanel"><div class="sheet"><div class="sheethead"><h2>Ρυθμίσεις SphereCam</h2><button class="close" data-close="settingsPanel">✕</button></div>
+<div class="setting"><span>Ανάλυση λήψης<small>Εξαρτάται από την κάμερα του κινητού</small></span><select id="resolution"><option value="max">Μέγιστη</option><option value="high">Υψηλή</option><option value="medium">Μεσαία</option></select></div>
+<div class="setting"><span>Πλέγμα σύνθεσης<small>Οδηγός για τις κατευθύνσεις λήψης</small></span><select id="gridSetting"><option value="on">Ενεργό</option><option value="off">Ανενεργό</option></select></div>
+<div class="setting"><span>Χρονοδιακόπτης</span><select id="timerSetting"><option value="0">Απενεργοποιημένος</option><option value="3">3 δευτερόλεπτα</option><option value="5">5 δευτερόλεπτα</option><option value="10">10 δευτερόλεπτα</option></select></div>
+<div class="setting"><span>Μόνιμη αποθήκευση<small>Οι λήψεις παραμένουν μετά το κλείσιμο</small></span><b>ON</b></div><button class="action secondary" id="motionBtn">Έλεγχος αισθητήρων κίνησης</button><p style="font-size:11px;color:#8f96a1;line-height:1.5">Το πρωτότυπο χρησιμοποιεί τις δυνατότητες που επιτρέπει ο browser. Η πραγματική συρραφή πολλών λήψεων σε πλήρες Photo Sphere 360° απαιτεί ξεχωριστό αλγόριθμο επεξεργασίας εικόνας.</p></div></div>
+<div class="panel" id="galleryPanel"><div class="sheet"><div class="sheethead"><h2>Συλλογή λήψεων <span class="counter" id="galleryCount">(0)</span></h2><button class="close" data-close="galleryPanel">✕</button></div><div class="gallery" id="gallery"></div><div class="empty" id="emptyGallery">Δεν υπάρχουν λήψεις ακόμη.</div><button class="action secondary" id="exportAllBtn">Εξαγωγή φωτογραφιών</button></div></div>
+<div class="viewer" id="viewer"><div class="viewerbar"><b>Προβολή εικόνας</b><button class="close" id="closeViewer">✕</button></div><div class="viewarea" id="viewarea"><img id="viewImage"><div class="viewtip">Σύρε αριστερά ή δεξιά για περιήγηση</div></div><div style="padding:16px"><button class="action" id="exportCurrentBtn">Εξαγωγή JPG</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let stream=null,facing='environment',shots=[],current=null,gridOn=false,timer=0,zoom=1,flash=false,viewX=0,drag=false,startX=0,startOffset=0,countdownId=null,db=null;
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)};
+const openDB=()=>new Promise((resolve,reject)=>{
+  const req=indexedDB.open('SphereCamDB',1);
+  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('photos'))d.createObjectStore('photos',{keyPath:'id',autoIncrement:true});};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+});
+const savePhoto=blob=>new Promise((resolve,reject)=>{
+  if(!db)return reject(Error('Storage unavailable'));
+  const tx=db.transaction('photos','readwrite');tx.objectStore('photos').add({blob,created:Date.now()});
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);
+});
+const loadPhotos=()=>new Promise((resolve,reject)=>{
+  const tx=db.transaction('photos','readonly'),req=tx.objectStore('photos').getAll();
+  req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error);
+});
+const mimeExt=blob=>(blob.type||'image/jpeg').includes('png')?'png':(blob.type||'').includes('webp')?'webp':'jpg';
+async function addShot(blob){
+  if(!blob){toast('Δεν δημιουργήθηκε εικόνα. Δοκίμασε ξανά.');return;}
+  try{await savePhoto(blob);}catch(e){toast('Δεν έγινε μόνιμη αποθήκευση: '+(e.message||'σφάλμα'));}
+  const url=URL.createObjectURL(blob);shots.push({url,blob,time:new Date().toLocaleTimeString('el-GR')});
+  updateHint();renderGallery();toast(`Αποθηκεύτηκε λήψη ${shots.length}`);
+}
+
+function updateHint(){$('hint').textContent=`${shots.length} λήψεις · Περιστρέψου αργά και κάλυψε όλο τον χώρο`; $('galleryCount').textContent=`(${shots.length})`;}
+async function startCamera(){
+  const help=$('cameraHelp'); help.style.display='none';
+  if(!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    help.style.display='block';
+    help.textContent='Ο browser δεν επιτρέπει πρόσβαση στην κάμερα από αυτή τη διεύθυνση. Άνοιξε τη σελίδα από σύνδεσμο HTTPS σε Chrome (όχι από την προεπισκόπηση αρχείου/διαχειριστή αρχείων).';
+    $('status').textContent='● NEED HTTPS'; toast('Χρειάζεται ασφαλής σύνδεση HTTPS'); return;
+  }
+  try{
+    const oldStream=stream;
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    }catch(firstError){
+      stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    }
+    $('video').srcObject=stream; await $('video').play(); if(oldStream)oldStream.getTracks().forEach(t=>t.stop()); $('placeholder').style.display='none'; $('status').textContent='● CAMERA ON'; $('status').style.color='#b9edc9'; toast('Η κάμερα ενεργοποιήθηκε');
+  }catch(e){
+    let msg='Δεν ήταν δυνατή η εκκίνηση της κάμερας.';
+    if(e.name==='NotAllowedError' || e.name==='PermissionDeniedError') msg='Η πρόσβαση απορρίφθηκε. Πάτησε το εικονίδιο δίπλα στη διεύθυνση του Chrome → Δικαιώματα → Κάμερα → Να επιτρέπεται.';
+    else if(e.name==='NotFoundError' || e.name==='DevicesNotFoundError') msg='Δεν εντοπίστηκε διαθέσιμη κάμερα.';
+    else if(e.name==='NotReadableError' || e.name==='TrackStartError') msg='Η κάμερα χρησιμοποιείται ήδη από άλλη εφαρμογή. Κλείσε άλλες εφαρμογές κάμερας και ξαναδοκίμασε.';
+    else if(e.name==='OverconstrainedError') msg='Η επιλεγμένη ανάλυση δεν υποστηρίζεται. Δοκίμασε ξανά με άλλη κάμερα.';
+    help.style.display='block'; help.textContent=msg+' ('+(e.name||'CameraError')+')'; $('placeholder').style.display='grid'; $('status').textContent='● CAMERA ERROR'; toast(msg);
+  }
+}
+function capture(){
+  if(!stream){toast('Ενεργοποίησε πρώτα την κάμερα');return;}
+  const v=$('video');if(!v.videoWidth){toast('Περίμενε να ξεκινήσει η εικόνα');return;}
+  const c=document.createElement('canvas');let w=v.videoWidth,h=v.videoHeight;
+  const q=$('resolution').value;let max=q==='medium'?1280:q==='high'?2200:3840;
+  let scale=Math.min(1,max/Math.max(w,h));c.width=Math.round(w*scale);c.height=Math.round(h*scale);
+  const ctx=c.getContext('2d');ctx.drawImage(v,0,0,c.width,c.height);
+  c.toBlob(blob=>addShot(blob),'image/jpeg',.94);
+}
+function timedCapture(){
+  if(countdownId){clearInterval(countdownId);countdownId=null;$('level').textContent='◉ Κράτησε το κινητό σταθερό';return;}
+  if(timer<=0){capture();return;}
+  let n=timer;$('level').textContent=`Λήψη σε ${n}…`;
+  countdownId=setInterval(()=>{n--;$('level').textContent=n?`Λήψη σε ${n}…`:'Λήψη!';
+    if(n<=0){clearInterval(countdownId);countdownId=null;capture();setTimeout(()=>$('level').textContent='◉ Κράτησε το κινητό σταθερό',900);}
+  },1000);
+}
+function renderGallery(){$('gallery').innerHTML='';$('emptyGallery').style.display=shots.length?'none':'block';shots.forEach((s,i)=>{const im=document.createElement('img');im.src=s.url;im.alt=`Λήψη ${i+1}`;im.onclick=()=>openViewer(i);$('gallery').append(im)});}
+function openViewer(i){current=shots[i];$('viewImage').src=current.url;$('viewer').classList.add('open');viewX=0;$('viewImage').style.transform='translateX(0px)';}
+function download(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+$('startCamera').onclick=startCamera;$('settingsBtn').onclick=()=>$('settingsPanel').classList.add('open');$('galleryBtn').onclick=()=>$('galleryPanel').classList.add('open');$('captureBtn').onclick=timedCapture;$('flipBtn').onclick=()=>{facing=facing==='environment'?'user':'environment';startCamera()};$('gridBtn').onclick=()=>{gridOn=!gridOn;$('grid').classList.toggle('on',gridOn);$('gridBtn').classList.toggle('active',gridOn)};$('timerBtn').onclick=()=>{timer=timer===0?3:timer===3?5:timer===5?10:0;$('timerBtn').textContent=`◷ Χρονοδ. ${timer?timer+'s':'OFF'}`;$('timerBtn').classList.toggle('active',!!timer);$('timerSetting').value=String(timer)};$('qualityBtn').onclick=()=>{const q=$('resolution');q.value=q.value==='max'?'high':q.value==='high'?'medium':'max';$('qualityBtn').textContent=(q.value==='max'?'MAX':q.value==='high'?'HIGH':'MED')+' ποιότητα'};$('flashBtn').onclick=async()=>{if(!stream){toast('Ενεργοποίησε την κάμερα πρώτα');return}const track=stream.getVideoTracks()[0];const caps=track.getCapabilities?.();if(caps?.torch){flash=!flash;try{await track.applyConstraints({advanced:[{torch:flash}]});toast(flash?'Φλας ενεργό':'Φλας ανενεργό')}catch(e){toast('Το φλας δεν υποστηρίζεται')} }else toast('Το φλας δεν υποστηρίζεται από αυτή την κάμερα/browser')};
+$('uploadBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;addShot(f)};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove('open'));$('closeViewer').onclick=()=>$('viewer').classList.remove('open');$('exportCurrentBtn').onclick=()=>{if(current)download(current.blob,'spherecam-photo.'+mimeExt(current.blob))};$('exportAllBtn').onclick=()=>{if(!shots.length){toast('Δεν υπάρχουν φωτογραφίες');return}shots.forEach((s,i)=>setTimeout(()=>download(s.blob,`spherecam-${i+1}.`+mimeExt(s.blob)),i*700));toast('Ξεκίνησε η εξαγωγή φωτογραφιών')};
+$('gridSetting').onchange=e=>{gridOn=e.target.value==='on';$('grid').classList.toggle('on',gridOn);$('gridBtn').classList.toggle('active',gridOn)};$('timerSetting').onchange=e=>{timer=Number(e.target.value);$('timerBtn').textContent=`◷ Χρονοδ. ${timer?timer+'s':'OFF'}`};$('resolution').onchange=()=>{$('qualityBtn').textContent=($('resolution').value==='max'?'MAX':$('resolution').value==='high'?'HIGH':'MED')+' ποιότητα'};
+$('motionBtn').onclick=async()=>{try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error()}window.addEventListener('deviceorientation',e=>{if(e.beta!==null)$('level').textContent=`Κλίση ${Math.round(e.beta)}° · Περιστροφή ${Math.round(e.alpha||0)}°`},{once:false});toast('Οι αισθητήρες κίνησης ενεργοποιήθηκαν')}catch(e){toast('Οι αισθητήρες δεν είναι διαθέσιμοι ή δεν δόθηκε άδεια')}};
+const area=$('viewarea'),img=$('viewImage');area.addEventListener('pointerdown',e=>{drag=true;startX=e.clientX;startOffset=viewX;area.setPointerCapture(e.pointerId)});area.addEventListener('pointermove',e=>{if(!drag)return;viewX=startOffset+(e.clientX-startX);img.style.transform=`translateX(${viewX}px)`});area.addEventListener('pointerup',()=>drag=false);area.addEventListener('pointercancel',()=>drag=false);
+(async()=>{
+  try{
+    db=await openDB();
+    const saved=await loadPhotos();
+    saved.forEach(item=>shots.push({url:URL.createObjectURL(item.blob),blob:item.blob,time:new Date(item.created).toLocaleTimeString('el-GR')}));
+    updateHint();renderGallery();
+  }catch(e){toast('Η μόνιμη αποθήκευση δεν είναι διαθέσιμη σε αυτό το περιβάλλον.');}
+})();
+window.addEventListener('pagehide',()=>{if(countdownId)clearInterval(countdownId);if(stream)stream.getTracks().forEach(t=>t.stop());});
+if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia){$('status').textContent='● HTTPS REQUIRED';$('cameraHelp').style.display='block';$('cameraHelp').textContent='Για ζωντανή κάμερα, άνοιξε αυτή τη σελίδα από σύνδεσμο HTTPS σε Chrome. Το τοπικό αρχείο μπορεί να μην έχει πρόσβαση στην κάμερα.'}
+})();
+</script></body></html>
